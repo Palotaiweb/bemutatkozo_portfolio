@@ -8,16 +8,17 @@
    --------------------------------------------------------- */
 :root {
   /* Colours */
-  --color-bg:             #0f172a;
-  --color-surface:        #1e293b;
-  --color-surface-glass:  rgba(30, 41, 59, 0.6);
-  --color-primary:        #0ea5e9;
-  --color-primary-glow:   rgba(14, 165, 233, 0.25);
-  --color-accent:         #8b5cf6;
-  --color-accent-glow:    rgba(139, 92, 246, 0.2);
+  --color-bg:             #0a111f;
+  --color-surface:        #131d30;
+  --color-surface-glass:  rgba(19, 29, 48, 0.72);
+  --color-primary:        #38b6f1;
+  --color-on-primary:     #06121f;
+  --color-primary-glow:   rgba(56, 182, 241, 0.22);
+  --color-accent:         #34d399;
+  --color-accent-glow:    rgba(52, 211, 153, 0.14);
   --color-text:           #f1f5f9;
-  --color-text-muted:     #94a3b8;
-  --color-border:         rgba(255, 255, 255, 0.08);
+  --color-text-muted:     #a3b1c6;
+  --color-border:         rgba(163, 190, 224, 0.16);
   --color-success:        #10b981;
   --color-error:          #ef4444;
 
@@ -31,7 +32,7 @@
   --radius-btn:    8px;
   --radius-modal:  16px;
   --max-width:     1200px;
-  --section-pad:   clamp(4rem, 8vw, 8rem);
+  --section-pad:   clamp(4.5rem, 10vw, 9rem);
   --container-pad: clamp(1rem, 5vw, 2rem);
 }
 
@@ -74,6 +75,11 @@ a:hover {
   opacity: 0.8;
 }
 
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
 ul, ol {
   list-style: none;
 }
@@ -94,7 +100,11 @@ h1 {
 }
 
 h2 {
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-size: clamp(2rem, 4.2vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 h3 {
@@ -104,6 +114,10 @@ h3 {
 p {
   color: var(--color-text-muted);
   line-height: 1.7;
+}
+
+.nowrap {
+  white-space: nowrap;
 }
 
 .text-muted {
@@ -127,7 +141,9 @@ p {
   padding: 0 var(--container-pad);
 }
 
+/* A rögzített fejléc ne takarja ki a szekciócímeket */
 section {
+  scroll-margin-top: 3rem;
   padding: var(--section-pad) 0;
 }
 

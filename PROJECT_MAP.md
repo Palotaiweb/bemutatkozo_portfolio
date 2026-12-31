@@ -17,6 +17,11 @@
 - [x] 🔐 Milestone 6/C: n8n Token Checker – Appwrite JWT server-oldali ellenőrzés (2026-03-01)
 - [x] 🐛 Milestone 6/D: n8n Workflow Bug Fix – 6 kritikus hiba javítva (2026-03-01)
 
+- [x] 🎨 Dizájn modernizálás – elkészült, Dániel jóváhagyására vár (2026-12-31)
+  - Sötétebb alap, kék fő szín, zöld akcent (a lila és a színátmenetek kikerültek)
+  - Hero: áramkör-animáció a részecskék helyett; mobil menü (900px alatt)
+  - Új elrendezés: Rólam, összehasonlítás, „Miért AI?” sorok, eszközök, chat. A szövegek nem változtak.
+
 ---
 
 ## 🚀 Jelenlegi Aktív Feladat

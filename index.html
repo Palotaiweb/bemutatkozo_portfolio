@@ -28,18 +28,18 @@
   ====================================================== -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&family=Inter:wght@400;500;600&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap"
         rel="stylesheet" />
 
     <!-- =====================================================
        STYLES
   ====================================================== -->
-    <link rel="stylesheet" href="css/main.css" />
-    <link rel="stylesheet" href="css/components.css" />
-    <link rel="stylesheet" href="css/animations.css" />
-    <link rel="stylesheet" href="css/hero.css" />
-    <link rel="stylesheet" href="css/sections.css" />
-    <link rel="stylesheet" href="css/login.css" />
+    <link rel="stylesheet" href="css/main.css?v=2" />
+    <link rel="stylesheet" href="css/components.css?v=2" />
+    <link rel="stylesheet" href="css/animations.css?v=2" />
+    <link rel="stylesheet" href="css/hero.css?v=2" />
+    <link rel="stylesheet" href="css/sections.css?v=2" />
+    <link rel="stylesheet" href="css/login.css?v=2" />
 
     <!-- =====================================================
        APPWRITE SDK (CDN) + PUBLIC CONFIG
@@ -102,13 +102,16 @@
                 <a href="#hero" class="logo" aria-label="Palotai Dániel – vissza a tetejére">
                     Shift<span>Core</span>
                 </a>
-                <nav class="nav-links" aria-label="Fő navigáció">
+                <nav class="nav-links" id="nav-links" aria-label="Fő navigáció">
                     <a href="#about">Rólam</a>
                     <a href="#hook">Az AI a mindennapokban</a>
                     <a href="#syllabus">Amiért érdemes</a>
                 </nav>
-                <button class="btn btn--ghost" id="nav-logout-btn"
-                    style="display:none; padding: 0.4rem 0.9rem; font-size:0.8125rem;">Kilépés</button>
+                <div class="header-actions">
+                    <button class="btn btn--ghost btn--sm" id="nav-logout-btn" style="display:none;">Kilépés</button>
+                    <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Menü"
+                        aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
+                </div>
             </div>
         </header>
 
@@ -117,29 +120,20 @@
   ====================================================== -->
         <section id="hero" aria-labelledby="hero-title">
 
-            <!-- Background canvas for particle / dot grid anim -->
+            <!-- Nyomtatott áramkör animáció (js/hero.js) -->
             <canvas id="hero-canvas" aria-hidden="true"></canvas>
-
-            <!-- Glow orbs -->
-            <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
-            <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
 
             <div class="container">
                 <div class="hero-content">
 
                     <!-- Live badge -->
-                    <div class="hero-badge">
-                        <span class="badge badge--primary">Palotai Dániel</span>
-                        <span class="hero-badge-dot" aria-hidden="true"></span>
-                        <span class="badge"
-                            style="background:rgba(16,185,129,0.12); color:var(--color-success); border-color:var(--color-success);">
-                            Bemutatkozó Portfólió
-                        </span>
-                    </div>
+                    <p class="hero-badge">
+                        <strong>Palotai Dániel</strong> Bemutatkozó Portfólió
+                    </p>
 
                     <!-- Headline -->
                     <h1 class="hero-title" id="hero-title">
-                        Ne csak tanulj az AI-ról.<br />
+                        Ne csak tanulj az <span class="nowrap">AI-ról.</span><br />
                         <span class="hero-title-accent">Alkoss vele!</span>
                     </h1>
 
@@ -161,17 +155,7 @@
                 </div>
             </div>
 
-            <!-- Scroll hint -->
-            <div class="scroll-hint" aria-hidden="true">
-                <span class="scroll-hint-text">Görgess le</span>
-                <div class="scroll-hint-line"></div>
-            </div>
-
         </section>
-
-
-        <!-- Section divider -->
-        <div class="section-rainbow-divider" aria-hidden="true"></div>
 
         <!-- =====================================================
        #ABOUT – Rólam szekció
@@ -183,7 +167,6 @@
                     <div>
                         <div class="section-header anim-fade-in-up">
                             <span class="section-label">Rólam</span>
-                            <div class="section-accent-line"></div>
                             <h2 id="about-title">A mechatronikától<br />az automatizálásig.</h2>
                             <p>Mechatronikai tanulmányaim és vállalkozói tapasztalataim kapcsán kerültek figyelmem
                                 középpontjába Az
@@ -191,7 +174,7 @@
                         </div>
                         <div class="timeline">
                             <div class="timeline-item anim-fade-in-up anim-delay-100">
-                                <div class="timeline-dot">⚙️</div>
+                                <div class="timeline-dot" aria-hidden="true"></div>
                                 <div class="timeline-body">
                                     <span class="timeline-year">2006 → alap képesítés</span>
                                     <div class="timeline-title">Mechatronikai végzettség</div>
@@ -205,9 +188,9 @@
                                 </div>
                             </div>
                             <div class="timeline-item anim-fade-in-up anim-delay-200">
-                                <div class="timeline-dot" style="border-color:var(--color-accent);">🍃</div>
+                                <div class="timeline-dot" aria-hidden="true"></div>
                                 <div class="timeline-body">
-                                    <span class="timeline-year timeline-year--accent">Vállalkozói évek</span>
+                                    <span class="timeline-year">Vállalkozói évek</span>
                                     <div class="timeline-title">Csokoládé és mikrozöldek</div>
                                     <p>Szeretek alkotni, létrehozni, rendszereket megálmodni. Mindig is saját
                                         vállalkozást
@@ -219,9 +202,9 @@
                                 </div>
                             </div>
                             <div class="timeline-item anim-fade-in-up anim-delay-300">
-                                <div class="timeline-dot timeline-dot--success">🤖</div>
+                                <div class="timeline-dot" aria-hidden="true"></div>
                                 <div class="timeline-body">
-                                    <span class="timeline-year timeline-year--success">2024-től AI, automatizálás,
+                                    <span class="timeline-year">2024-től AI, automatizálás,
                                         ShiftCore</span>
                                     <div class="timeline-title">ShiftCore - automatizálás kkv-knak</div>
                                     <p>Bő egy éve intenzíven dolgozom AI-jal. 2025 végén létrehoztam a ShiftCore-t, ahol
@@ -241,8 +224,8 @@
                             <span class="quote-author"><strong>— Shiftcore —</strong> Automatizálási megoldások
                                 KKV-kank.</span>
                         </div>
-                        <div class="card card--solid">
-                            <h3 style="font-size:0.9375rem; margin-bottom:1rem;">Amivel nap mint nap dolgozom</h3>
+                        <div class="tech-block">
+                            <h3 class="tech-title">Amivel nap mint nap dolgozom</h3>
                             <div class="tech-tags">
                                 <span class="tech-tag">Claude / Gemini</span>
                                 <span class="tech-tag">n8n munkafolyamatok</span>
@@ -267,8 +250,7 @@
             <div class="container">
                 <div class="section-header anim-fade-in-up">
                     <span class="section-label">AI a mindennapokban</span>
-                    <div class="section-accent-line"></div>
-                    <h2 id="hook-title">Manuális munkavégzés,<br /><span style="color:var(--color-primary);">vagy
+                    <h2 id="hook-title">Manuális munkavégzés,<br /><span class="text-primary">vagy
                             AI vezérelt hatékonyság?</span></h2>
                     <p>A mesterséges intelligencia használatával rengeteg idő felszabadítható, mivel azokat az
                         adminisztratív tevékenységeket
@@ -278,8 +260,8 @@
                 </div>
                 <div class="hook-cards">
                     <!-- Bal: Régen -->
-                    <div class="hook-card hook-card--euzert anim-fade-in-up">
-                        <div class="hook-card-logo"><span>⏱</span><span>Hogyan dolgoztunk eddig?</span>
+                    <div class="hook-card hook-card--before anim-fade-in-up">
+                        <div class="hook-card-logo"><span>Hogyan dolgoztunk eddig?</span>
                         </div>
                         <h3>Manuális munka, lassú folyamatok</h3>
                         <p>Az információgyűjtés, dokumentumkezelés és riportolás
@@ -298,8 +280,8 @@
                         </div>
                     </div>
                     <!-- Jobb: Most, AI-jal -->
-                    <div class="hook-card hook-card--certop anim-fade-in-up anim-delay-200">
-                        <div class="hook-card-logo"><span>⚡</span><span>Hogyan dolgozunk AI-jal?</span></div>
+                    <div class="hook-card hook-card--after anim-fade-in-up anim-delay-200">
+                        <div class="hook-card-logo"><span>Hogyan dolgozunk AI-jal?</span></div>
                         <h3>Gyorsabban, kreatívabban, pontosabban</h3>
                         <p>Az AI elvégzi az ismétlődő feladatokat, mi pedig a stratégiai
                             döntésekre fókuszálhatunk. A munkaminőség nő, az újonnan
@@ -327,7 +309,6 @@
             <div class="container">
                 <div class="section-header anim-fade-in-up">
                     <span class="section-label">Miért AI?</span>
-                    <div class="section-accent-line"></div>
                     <h2 id="syllabus-title">Három ok, amiért érdemes<br />megtanulni az AI használatát.</h2>
                     <p>Az AI nem varázslat – hanem egy eszköz, amelyet ha helyesen használsz, valóban megváltoztatja a
                         munkád
@@ -336,69 +317,57 @@
                 <div class="syllabus-grid">
                     <!-- Előny 1 -->
                     <div class="syllabus-card anim-fade-in-up">
-                        <span class="syllabus-card-number">01</span>
-                        <span class="badge badge--primary">Idő</span>
-                        <h3>Időmegtakarítás</h3>
+                        <span class="syllabus-word">Idő</span>
+                        <div class="syllabus-main"><h3>Időmegtakarítás</h3>
                         <p>Az AI elvégzi az ismétlődő, rutinszerű feladatokat – te a lényegre és a kreatív döntésekre
-                            fókuszálhatsz.</p>
+                            fókuszálhatsz.</p></div>
                         <div class="syllabus-topics">
-                            <div class="syllabus-topic"><span class="syllabus-topic-dot"></span><span>Sablonszövegek és
+                            <div class="syllabus-topic"><span>Sablonszövegek és
                                     riportok percek alatt</span></div>
-                            <div class="syllabus-topic"><span class="syllabus-topic-dot"></span><span>Email-kezelés és
+                            <div class="syllabus-topic"><span>Email-kezelés és
                                     összefoglalók automatizálva</span></div>
-                            <div class="syllabus-topic"><span class="syllabus-topic-dot"></span><span>Adatfeldolgozás
+                            <div class="syllabus-topic"><span>Adatfeldolgozás
                                     emberi
                                     hibák nélkül</span></div>
-                            <div class="syllabus-topic"><span class="syllabus-topic-dot"></span><span>Workflow-k,
+                            <div class="syllabus-topic"><span>Workflow-k,
                                     amelyek
                                     éjjel is futnak</span></div>
                         </div>
                     </div>
                     <!-- Előny 2 -->
                     <div class="syllabus-card anim-fade-in-up anim-delay-200">
-                        <span class="syllabus-card-number">02</span>
-                        <span class="badge">Tudás</span>
-                        <h3>Azonnali tudáshozzáférés</h3>
+                        <span class="syllabus-word">Tudás</span>
+                        <div class="syllabus-main"><h3>Azonnali tudáshozzáférés</h3>
                         <p>Kérdezz, kapj választ másodpercek alatt – bármilyen témában, bármilyen komplexitású kérdésre,
-                            azonnal.</p>
+                            azonnal.</p></div>
                         <div class="syllabus-topics">
-                            <div class="syllabus-topic"><span class="syllabus-topic-dot"
-                                    style="background:var(--color-accent);"></span><span>Saját dokumentumok és
+                            <div class="syllabus-topic"><span>Saját dokumentumok és
                                     tudásbázis
                                     bekötése (RAG)</span></div>
-                            <div class="syllabus-topic"><span class="syllabus-topic-dot"
-                                    style="background:var(--color-accent);"></span><span>Kutatás és összehasonlítás
+                            <div class="syllabus-topic"><span>Kutatás és összehasonlítás
                                     villámgyorsan</span></div>
-                            <div class="syllabus-topic"><span class="syllabus-topic-dot"
-                                    style="background:var(--color-accent);"></span><span>Döntéstámogatás adatok
+                            <div class="syllabus-topic"><span>Döntéstámogatás adatok
                                     alapján</span></div>
-                            <div class="syllabus-topic"><span class="syllabus-topic-dot"
-                                    style="background:var(--color-accent);"></span><span>Szakértői szintű válasz –
+                            <div class="syllabus-topic"><span>Szakértői szintű válasz –
                                     tapasztalat nélkül is</span></div>
                         </div>
                     </div>
                     <!-- Előny 3 -->
                     <div class="syllabus-card anim-fade-in-up anim-delay-400">
-                        <span class="syllabus-card-number">03</span>
-                        <span class="badge"
-                            style="background:rgba(16,185,129,0.12); color:var(--color-success); border-color:var(--color-success);">Minőség</span>
-                        <h3>Személyre szabott megoldások</h3>
+                        <span class="syllabus-word">Minőség</span>
+                        <div class="syllabus-main"><h3>Személyre szabott megoldások</h3>
                         <p>Az AI nem sablont küld – az adott szituációra, kontextusra és igényekre szabja a választ,
                             minden
-                            alkalommal.</p>
+                            alkalommal.</p></div>
                         <div class="syllabus-topics">
-                            <div class="syllabus-topic"><span class="syllabus-topic-dot"
-                                    style="background:var(--color-success);"></span><span>Oktatási anyag a konkrét
+                            <div class="syllabus-topic"><span>Oktatási anyag a konkrét
                                     csoporthoz igazítva</span></div>
-                            <div class="syllabus-topic"><span class="syllabus-topic-dot"
-                                    style="background:var(--color-success);"></span><span>Kommunikáció az adott ügyfél
+                            <div class="syllabus-topic"><span>Kommunikáció az adott ügyfél
                                     hangnemén</span></div>
-                            <div class="syllabus-topic"><span class="syllabus-topic-dot"
-                                    style="background:var(--color-success);"></span><span>Adaptív visszajelzés és
+                            <div class="syllabus-topic"><span>Adaptív visszajelzés és
                                     javítási
                                     javaslatok</span></div>
-                            <div class="syllabus-topic"><span class="syllabus-topic-dot"
-                                    style="background:var(--color-success);"></span><span>Konzisztens minőség – emberi
+                            <div class="syllabus-topic"><span>Konzisztens minőség – emberi
                                     változékonyság nélkül</span></div>
                         </div>
                     </div>
@@ -413,7 +382,6 @@
             <div class="container">
                 <div class="section-header anim-fade-in-up">
                     <span class="section-label">Az eszközkészlet</span>
-                    <div class="section-accent-line"></div>
                     <h2 id="tools-title">Ezekkel az eszközökkel<br />készült ez az oldal is.</h2>
                     <p>Az oldal amit most olvasol, ezeknek az eszközöknek az együttműködésével
                         jött létre.</p>
@@ -422,14 +390,8 @@
                     <!-- Antigravity -->
                     <div class="tool-card anim-fade-in-up">
                         <svg class="tool-card-icon" xmlns="http://www.w3.org/2000/svg" width="36" height="36"
-                            viewBox="0 0 24 24" fill="none" stroke="url(#grad-ag)" stroke-width="1.5"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" stroke-width="1.5"
                             stroke-linecap="round" stroke-linejoin="round">
-                            <defs>
-                                <linearGradient id="grad-ag" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" stop-color="#0ea5e9" />
-                                    <stop offset="100%" stop-color="#8b5cf6" />
-                                </linearGradient>
-                            </defs>
                             <path d="M12 2a2 2 0 0 1 2 2c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2z" />
                             <path d="M19 9a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-1v-6h1z" />
                             <path d="M5 9a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h1v-6H5z" />
@@ -447,14 +409,8 @@
                     <!-- Claude -->
                     <div class="tool-card anim-fade-in-up anim-delay-100">
                         <svg class="tool-card-icon" xmlns="http://www.w3.org/2000/svg" width="36" height="36"
-                            viewBox="0 0 24 24" fill="none" stroke="url(#grad-claude)" stroke-width="1.5"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" stroke-width="1.5"
                             stroke-linecap="round" stroke-linejoin="round">
-                            <defs>
-                                <linearGradient id="grad-claude" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" stop-color="#d97757" />
-                                    <stop offset="100%" stop-color="#f59e0b" />
-                                </linearGradient>
-                            </defs>
                             <path
                                 d="M12 3c.132 5.4 4.6 9.868 10 10-5.4.132-9.868 4.6-10 10-.132-5.4-4.6-9.868-10-10 5.4-.132 9.868-4.6 10-10z" />
                         </svg>
@@ -468,15 +424,8 @@
                     <!-- Gemini -->
                     <div class="tool-card anim-fade-in-up anim-delay-200">
                         <svg class="tool-card-icon" xmlns="http://www.w3.org/2000/svg" width="36" height="36"
-                            viewBox="0 0 24 24" fill="none" stroke="url(#grad-gemini)" stroke-width="1.5"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" stroke-width="1.5"
                             stroke-linecap="round" stroke-linejoin="round">
-                            <defs>
-                                <linearGradient id="grad-gemini" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" stop-color="#4285f4" />
-                                    <stop offset="50%" stop-color="#9b72cb" />
-                                    <stop offset="100%" stop-color="#d96570" />
-                                </linearGradient>
-                            </defs>
                             <path d="M12 2c.1 4.5 3.5 8 8 8-4.5 0-7.9 3.5-8 8-.1-4.5-3.5-8-8-8 4.5 0 7.9-3.5 8-8z" />
                             <path
                                 d="M19 14c.05 1.5 1.45 2.95 2.95 3-1.5.05-2.9 1.45-2.95 2.95-.05-1.5-1.45-2.9-2.95-2.95 1.5-.05 2.9-1.45 2.95-3z" />
@@ -492,14 +441,8 @@
                     <!-- n8n -->
                     <div class="tool-card anim-fade-in-up anim-delay-300">
                         <svg class="tool-card-icon" xmlns="http://www.w3.org/2000/svg" width="36" height="36"
-                            viewBox="0 0 24 24" fill="none" stroke="url(#grad-n8n)" stroke-width="1.5"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" stroke-width="1.5"
                             stroke-linecap="round" stroke-linejoin="round">
-                            <defs>
-                                <linearGradient id="grad-n8n" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" stop-color="#ea435d" />
-                                    <stop offset="100%" stop-color="#f97316" />
-                                </linearGradient>
-                            </defs>
                             <circle cx="18" cy="5" r="3" />
                             <circle cx="6" cy="12" r="3" />
                             <circle cx="18" cy="19" r="3" />
@@ -525,7 +468,6 @@
             <div class="container">
                 <div class="section-header anim-fade-in-up">
                     <span class="section-label">Interaktív RAG</span>
-                    <div class="section-accent-line"></div>
                     <h2 id="chat-title">Kérdezz egy elképzelt<br />prompt engineering kurzus tananyagáról.</h2>
                     <p>Bejelentkezés után közvetlenül a kurzus tartalmából kérdezhetsz és az AI ügynök a saját
                         dokumentumaiból
@@ -559,10 +501,10 @@
     <!-- =====================================================
        SCRIPTS
   ====================================================== -->
-    <script defer src="js/main.js"></script>
-    <script defer src="js/hero.js"></script>
-    <script defer src="js/auth.js"></script>
-    <script defer src="js/chat.js"></script>
+    <script defer src="js/main.js?v=2"></script>
+    <script defer src="js/hero.js?v=2"></script>
+    <script defer src="js/auth.js?v=2"></script>
+    <script defer src="js/chat.js?v=2"></script>
 
 </body>
 
