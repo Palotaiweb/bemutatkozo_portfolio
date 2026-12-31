@@ -24,16 +24,17 @@
 
 | CSS Token | HEX Kód | Használat |
 |-----------|---------|-----------|
-| `--color-bg` | `#0f172a` | Fő háttérszín (mély tengerészkék) |
-| `--color-surface` | `#1e293b` | Kártyák, modálpanelek alap háttere |
-| `--color-surface-glass` | `rgba(30,41,59,0.6)` | Glassmorphism kártyák + backdrop-filter blur(12px) |
-| `--color-primary` | `#0ea5e9` | CTA gombok, kiemelt linkek, aktív state |
-| `--color-primary-glow` | `rgba(14,165,233,0.25)` | Glow effekt (box-shadow animációkhoz) |
-| `--color-accent` | `#8b5cf6` | Másodlagos akkord, badge-ek, szekcióhatároló vonal |
-| `--color-accent-glow` | `rgba(139,92,246,0.2)` | Lila glow effektekhez |
+| `--color-bg` | `#0a111f` | Fő háttérszín (mély tengerészkék) |
+| `--color-surface` | `#131d30` | Kártyák, modálpanelek alap háttere |
+| `--color-surface-glass` | `rgba(19,29,48,0.72)` | Glassmorphism kártyák + backdrop-filter blur(12px) |
+| `--color-primary` | `#38b6f1` | CTA gombok, kiemelt linkek, aktív state |
+| `--color-primary-glow` | `rgba(56,182,241,0.22)` | Glow effekt (box-shadow animációkhoz) |
+| `--color-on-primary` | `#06121f` | Szöveg kék felületen (gomb, kiemelt kártya) |
+| `--color-accent` | `#34d399` | Másodlagos akcent (ShiftCore zöld): „élő” állapot, jelek az áramkörön |
+| `--color-accent-glow` | `rgba(52,211,153,0.14)` | Zöld kiemelés háttere |
 | `--color-text` | `#f1f5f9` | Alap szöveg, headingek |
-| `--color-text-muted` | `#94a3b8` | Másodlagos leírások, placeholder szövegek |
-| `--color-border` | `rgba(255,255,255,0.08)` | Kártyák, szeparátorok finom kerete |
+| `--color-text-muted` | `#a3b1c6` | Másodlagos leírások, placeholder szövegek |
+| `--color-border` | `rgba(163,190,224,0.16)` | Kártyák, szeparátorok finom kerete |
 | `--color-success` | `#10b981` | Sikeres login, zöld visszajelzések |
 | `--color-error` | `#ef4444` | Hibaüzenetek, validációs hibák |
 
@@ -42,8 +43,8 @@
 ## 📝 Tipográfia
 
 - **Fő Címsorok (h1, h2, h3):** `Outfit` – font-weight: 700/800 (Google Fonts)
-  - h1: `clamp(2.5rem, 5vw, 4rem)` – Hero headline
-  - h2: `clamp(1.75rem, 3vw, 2.5rem)` – Szekció fejlécek
+  - h1: `clamp(2.75rem, 6.4vw, 5.25rem)`, 600 – Hero headline
+  - h2: `clamp(2rem, 4.2vw, 3.25rem)`, 600 – Szekció fejlécek
   - h3: `1.25rem` – Alkártyák, modulcímek
 - **Folyó Szöveg (body, p, li):** `Inter` – font-weight: 400/500 (Google Fonts)
   - Alap méret: `1rem` (16px), line-height: `1.7`
@@ -70,17 +71,16 @@
 - **Primary (CTA):**
   ```css
   background: var(--color-primary);
-  color: white;
-  box-shadow: 0 0 20px var(--color-primary-glow);
+  color: var(--color-on-primary);
   transition: box-shadow 0.3s, transform 0.2s;
-  /* hover: */ box-shadow: 0 0 35px var(--color-primary-glow); transform: translateY(-2px);
+  /* hover: */ box-shadow: 0 10px 30px -8px var(--color-primary-glow); transform: translateY(-2px);
   ```
 - **Ghost/Outline:**
   ```css
-  border: 1px solid var(--color-primary);
-  color: var(--color-primary);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
   background: transparent;
-  /* hover: */ background: rgba(14,165,233,0.1);
+  /* hover: */ background: var(--color-surface);
   ```
 - **Disabled:** `opacity: 0.45; cursor: not-allowed; pointer-events: none;`
 
@@ -120,7 +120,7 @@ padding: 2px 10px;
 
 ## 🎬 Animációk (Micro-interaction szabályok)
 
-- **Hero háttér:** Finom részecske-effekt VAGY kódgépelő animáció (`typing effect`) – NE legyen egyszerre mindkettő
+- **Hero háttér:** Nyomtatott áramkör: „ShiftCore” chip, amelynek vezetékein jelek futnak (`js/hero.js`) – a mechatronikai háttérre utal
 - **Scroll megjelenések:** `@keyframes fadeInUp` – elemek alulról fade-in megjelenése viewport-ba éréskor (`Intersection Observer`)
 - **Gomb hover:** `transform: translateY(-2px)` + glow erősítés (0.2s ease)
 - **Logo / név megjelenés:** 1 másodperces slide-in animáció oldalbetöltéskor

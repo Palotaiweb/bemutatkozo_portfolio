@@ -1,5 +1,5 @@
 /* =========================================================
-   SECTIONS.CSS – About, Hook, Syllabus section styles
+   SECTIONS.CSS – About, Hook, Syllabus, Tools, Chat
    Palotai Dániel AI Oktatói Portfólió
    ========================================================= */
 
@@ -7,86 +7,46 @@
    SECTION COMMON HELPERS
    --------------------------------------------------------- */
 .section-label {
-    font-family: var(--font-body);
-    font-size: 1rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--color-accent);
     display: block;
-    margin-bottom: 0.75rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--color-primary);
+    margin-bottom: 1rem;
 }
 
 .section-header {
-    max-width: 640px;
-    margin-bottom: 3.5rem;
+    max-width: 720px;
+    margin-bottom: 4rem;
 }
 
 .section-header h2 {
-    margin-bottom: 1rem;
-    color: var(--color-text);
+    margin-bottom: 1.25rem;
 }
 
 .section-header p {
-    font-size: 1.0625rem;
-    line-height: 1.75;
-}
-
-/* Accent gradient line above sections */
-.section-accent-line {
-    width: 48px;
-    height: 3px;
-    background: linear-gradient(to right, var(--color-primary), var(--color-accent));
-    border-radius: 2px;
-    margin-bottom: 1.5rem;
-}
-
-/* Full-width rainbow divider between sections */
-.section-rainbow-divider {
-    width: 100%;
-    height: 6px;
-    background: linear-gradient(to right, var(--color-primary), var(--color-accent));
-    border-radius: 3px;
-    opacity: 0.6;
+    font-size: 1.125rem;
+    max-width: 60ch;
 }
 
 /* ---------------------------------------------------------
    #ABOUT – Rólam szekció
    --------------------------------------------------------- */
 #about {
-    padding: var(--section-pad) 0;
-    position: relative;
+    border-top: 1px solid var(--color-border);
 }
 
 .about-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
+    grid-template-columns: 7fr 5fr;
+    gap: clamp(3rem, 7vw, 6rem);
     align-items: start;
 }
 
-/* Timeline */
-.timeline {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    position: relative;
-}
-
-.timeline::before {
-    content: '';
-    position: absolute;
-    left: 15px;
-    top: 24px;
-    bottom: 0;
-    width: 1px;
-    background: linear-gradient(to bottom, var(--color-primary), transparent);
-}
-
+/* Timeline – áramköri vezeték, forrasztási pontokkal */
 .timeline-item {
     display: flex;
-    gap: 1.5rem;
-    padding-bottom: 2.5rem;
+    gap: 1.75rem;
+    padding-bottom: 3rem;
     position: relative;
 }
 
@@ -94,439 +54,271 @@
     padding-bottom: 0;
 }
 
+.timeline-item:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 27px;
+    bottom: -9px;
+    width: 2px;
+    background: var(--color-border);
+}
+
 .timeline-dot {
     flex-shrink: 0;
-    width: 30px;
-    height: 30px;
+    width: 18px;
+    height: 18px;
+    margin-top: 9px;
     border-radius: 50%;
-    border: 2px solid var(--color-primary);
-    background: var(--color-bg);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.875rem;
-    position: relative;
-    z-index: 1;
+    border: 2px solid var(--color-text-muted);
 }
 
-.timeline-dot--accent {
+/* A jelenlegi állomás az „élő” pont */
+.timeline-item:last-child .timeline-dot {
     border-color: var(--color-accent);
-}
-
-.timeline-dot--success {
-    border-color: var(--color-success);
-    box-shadow: 0 0 10px rgba(16, 185, 129, 0.3);
-}
-
-.timeline-body {
-    padding-top: 0.25rem;
+    background: var(--color-accent);
+    box-shadow: 0 0 0 5px var(--color-accent-glow);
 }
 
 .timeline-year {
-    font-family: var(--font-mono);
-    font-size: 1.125rem;
-    color: var(--color-primary);
-    letter-spacing: 0.06em;
     display: block;
+    color: var(--color-text-muted);
     margin-bottom: 0.25rem;
 }
 
-.timeline-year--accent {
+.timeline-item:last-child .timeline-year {
     color: var(--color-accent);
-}
-
-.timeline-year--success {
-    color: var(--color-success);
 }
 
 .timeline-title {
     font-family: var(--font-heading);
-    font-weight: 700;
-    font-size: 1.125rem;
-    color: var(--color-text);
-    margin-bottom: 0.4rem;
+    font-weight: 600;
+    font-size: 1.5rem;
+    line-height: 1.25;
+    margin-bottom: 0.625rem;
 }
 
 .timeline-body p {
-    font-size: 1.125rem;
+    font-size: 1.0625rem;
+    max-width: 58ch;
 }
 
-/* Quote card */
+/* Idézet és eszközök */
 .about-quote-card {
     position: sticky;
-    top: 6rem;
+    top: 7rem;
 }
 
 .quote-block {
-    border-left: 3px solid var(--color-primary);
-    padding: 1.5rem 1.5rem 1.5rem 2rem;
-    margin-bottom: 1.5rem;
-    background: var(--color-surface-glass);
-    backdrop-filter: blur(12px);
-    border-radius: 0 var(--radius-card) var(--radius-card) 0;
+    background: var(--color-surface);
+    border-radius: var(--radius-card);
+    padding: clamp(1.75rem, 3vw, 2.5rem);
+    margin-bottom: 2.5rem;
 }
 
 .quote-text {
     font-family: var(--font-heading);
-    font-size: 1.15rem;
-    font-weight: 700;
+    font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+    font-weight: 500;
     color: var(--color-text);
-    line-height: 1.5;
-    margin-bottom: 0.75rem;
+    line-height: 1.4;
+    margin-bottom: 1.5rem;
 }
 
 .quote-author {
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
     color: var(--color-text-muted);
 }
 
 .quote-author strong {
-    color: var(--color-primary);
+    color: var(--color-text);
 }
 
-/* Tech tags */
+.tech-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
 .tech-tags {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
-    margin-top: 1.5rem;
 }
 
 .tech-tag {
-    font-family: var(--font-mono);
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
     color: var(--color-text-muted);
-    background: var(--color-surface);
     border: 1px solid var(--color-border);
-    border-radius: 4px;
-    padding: 4px 10px;
-    letter-spacing: 0.04em;
+    border-radius: 6px;
+    padding: 0.25rem 0.75rem;
 }
 
 /* ---------------------------------------------------------
-   #HOOK – Képzőhely Fókusz szekció
+   #HOOK – Eddig / AI-jal összehasonlítás
    --------------------------------------------------------- */
-#hook {
-    padding: var(--section-pad) 0;
-    position: relative;
-    background: linear-gradient(180deg, transparent 0%, rgba(14, 165, 233, 0.03) 50%, transparent 100%);
-}
-
 .hook-cards {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.5rem;
-    margin-top: 1rem;
-    max-width: 1100px;
+    grid-template-columns: 5fr 7fr;
+    align-items: center;
 }
 
 .hook-card {
-    background: var(--color-surface-glass);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    padding: clamp(1.75rem, 3.5vw, 3rem);
+}
+
+/* „Eddig”: visszafogott, háttérben marad */
+.hook-card--before {
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-card);
-    padding: 2.5rem;
-    position: relative;
-    overflow: hidden;
-    transition: border-color 0.3s ease, transform 0.3s ease;
+    border-right: 0;
+    border-radius: var(--radius-card) 0 0 var(--radius-card);
 }
 
-.hook-card:hover {
-    transform: translateY(-4px);
-}
-
-.hook-card--euzert {
-    border-top: 3px solid var(--color-primary);
-}
-
-.hook-card--certop {
-    border-top: 3px solid var(--color-accent);
-}
-
-/* Decorative corner glow */
-.hook-card::before {
-    content: '';
-    position: absolute;
-    top: -60px;
-    right: -60px;
-    width: 160px;
-    height: 160px;
-    border-radius: 50%;
-    filter: blur(50px);
-    pointer-events: none;
-    opacity: 0.2;
-}
-
-.hook-card--euzert::before {
+/* „AI-jal”: kiemelt, nagyobb felület */
+.hook-card--after {
     background: var(--color-primary);
-}
-
-.hook-card--certop::before {
-    background: var(--color-accent);
+    border-radius: var(--radius-card);
 }
 
 .hook-card-logo {
-    font-family: var(--font-heading);
-    font-size: 0.8125rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    margin-bottom: 1rem;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-}
-
-.hook-card--euzert .hook-card-logo {
-    color: var(--color-primary);
-}
-
-.hook-card--certop .hook-card-logo {
-    color: var(--color-accent);
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
+    margin-bottom: 0.75rem;
 }
 
 .hook-card h3 {
-    font-size: 1.3rem;
-    margin-bottom: 0.75rem;
-    color: var(--color-text);
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
 }
 
-.hook-card>p {
-    font-size: 1.125rem;
-    line-height: 1.7;
+.hook-card--after h3 {
+    font-size: clamp(1.625rem, 2.8vw, 2.25rem);
+    letter-spacing: -0.015em;
+}
+
+.hook-card > p {
+    font-size: 1.0625rem;
     margin-bottom: 1.75rem;
 }
 
+.hook-card--after :is(h3, p, .hook-card-logo, .hook-feature-item) {
+    color: var(--color-on-primary);
+}
+
 .hook-feature-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0.625rem;
+    display: grid;
+    gap: 0.75rem;
 }
 
 .hook-feature-item {
     display: flex;
-    align-items: center;
     gap: 0.75rem;
-    font-size: 1.125rem;
+    font-size: 1.0625rem;
+    line-height: 1.5;
     color: var(--color-text-muted);
+}
+
+.hook-card--after .hook-feature-item {
+    font-weight: 500;
 }
 
 .hook-feature-icon {
     flex-shrink: 0;
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.7rem;
-    margin-top: 2px;
-}
-
-.hook-card--euzert .hook-feature-icon {
-    background: rgba(14, 165, 233, 0.15);
-    color: var(--color-primary);
-}
-
-.hook-card--certop .hook-feature-icon {
-    background: rgba(139, 92, 246, 0.15);
-    color: var(--color-accent);
+    width: 1rem;
+    font-weight: 600;
 }
 
 /* ---------------------------------------------------------
-   #SYLLABUS – Tematikák szekció
+   #SYLLABUS – Miért AI? (három széles sor)
    --------------------------------------------------------- */
-#syllabus {
-    padding: var(--section-pad) 0;
-}
-
-.syllabus-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-}
-
 .syllabus-card {
-    background: var(--color-surface-glass);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-card);
-    padding: 2rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-    transition: border-color 0.3s ease, transform 0.3s ease;
-    position: relative;
-    overflow: hidden;
+    display: grid;
+    grid-template-columns: 4fr 4fr 4fr;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    padding: 3rem 0;
+    border-top: 1px solid var(--color-border);
 }
 
-.syllabus-card:hover {
-    border-color: var(--color-primary);
-    transform: translateY(-4px);
+.syllabus-card:last-child {
+    border-bottom: 1px solid var(--color-border);
 }
 
-.syllabus-card::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 2px;
-    background: linear-gradient(to right, var(--color-primary), var(--color-accent));
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.4s ease;
-}
-
-.syllabus-card:hover::after {
-    transform: scaleX(1);
-}
-
-/* Syllabus badge – drasztikusan nagy cím-szerű méret */
-.syllabus-card .badge {
-    font-size: 2rem;
-    font-weight: 800;
-    letter-spacing: 0.02em;
-    padding: 4px 16px;
-    border-radius: 6px;
-}
-
-.syllabus-card-number {
+.syllabus-word {
     font-family: var(--font-heading);
-    font-size: 3rem;
-    font-weight: 800;
-    line-height: 1;
-    background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    opacity: 0.3;
-    position: absolute;
-    top: 1.25rem;
-    right: 1.5rem;
+    font-size: clamp(2.75rem, 6vw, 4.75rem);
+    font-weight: 600;
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    color: var(--color-primary);
 }
 
-.syllabus-card h3 {
-    font-size: 1.1rem;
-    color: var(--color-text);
-    line-height: 1.4;
+.syllabus-main h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
 }
 
-.syllabus-card>p {
-    font-size: 1.125rem;
-    line-height: 1.7;
-    flex: 1;
+.syllabus-main p {
+    font-size: 1.0625rem;
 }
 
 .syllabus-topics {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
+    display: grid;
+    gap: 0.625rem;
+    align-content: start;
 }
 
 .syllabus-topic {
-    display: flex;
-    align-items: center;
-    gap: 0.625rem;
-    font-size: 1.125rem;
-    color: var(--color-text-muted);
-}
-
-.syllabus-topic-dot {
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: var(--color-primary);
-    flex-shrink: 0;
+    line-height: 1.5;
+    color: var(--color-text);
 }
 
 /* ---------------------------------------------------------
    #TOOLS – AI Eszközök Showcase szekció
    --------------------------------------------------------- */
 #tools {
-    padding: var(--section-pad) 0;
-    position: relative;
-    background: linear-gradient(180deg, transparent 0%, rgba(139, 92, 246, 0.04) 50%, transparent 100%);
+    background: var(--color-surface);
 }
 
 .tools-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1.5rem;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3.5rem clamp(2.5rem, 7vw, 6rem);
 }
 
 .tool-card {
-    background: var(--color-surface-glass);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-card);
-    padding: 2rem 1.75rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
-    position: relative;
-    overflow: hidden;
-    cursor: default;
-}
-
-.tool-card:hover {
-    transform: translateY(-5px);
-    border-color: var(--color-primary);
-    box-shadow: 0 8px 32px rgba(14, 165, 233, 0.12);
-}
-
-/* Subtle bottom gradient line on hover */
-.tool-card::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 2px;
-    background: linear-gradient(to right, var(--color-primary), var(--color-accent));
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.4s ease;
-}
-
-.tool-card:hover::after {
-    transform: scaleX(1);
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    column-gap: 1.5rem;
+    row-gap: 0.75rem;
 }
 
 .tool-card-icon {
-    font-size: 2rem;
-    line-height: 1;
-    display: block;
+    width: 40px;
+    height: 40px;
+    margin-top: 0.25rem;
+    color: var(--color-primary);
+}
+
+.tool-card > :not(.tool-card-icon) {
+    grid-column: 2;
 }
 
 .tool-card-name {
-    font-family: var(--font-heading);
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--color-text);
-    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 600;
 }
 
 .tool-card-role {
-    font-family: var(--font-mono);
-    font-size: 1rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--color-primary);
     display: block;
-    margin-bottom: 0.25rem;
+    color: var(--color-text-muted);
 }
 
 .tool-card-desc {
-    font-size: 1.125rem;
-    line-height: 1.65;
-    color: var(--color-text-muted);
-    margin: 0;
-    flex: 1;
+    font-size: 1.0625rem;
+    max-width: 52ch;
 }
 
 /* ---------------------------------------------------------
@@ -537,44 +329,15 @@
     position: relative;
 }
 
+#chat > .container {
+    display: grid;
+    grid-template-columns: 6fr 7fr;
+    gap: 4rem;
+    align-items: start;
+}
+
 .chat-wrapper {
-    max-width: 760px;
-    margin: 0 auto;
-}
-
-/* Gate – same pattern as #demo-gate */
-.chat-gate {
-    text-align: center;
-    padding: 4rem 2rem;
-    background: var(--color-surface-glass);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-card);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1rem;
-}
-
-.chat-gate-icon {
-    font-size: 2.5rem;
-    line-height: 1;
-}
-
-.chat-gate-title {
-    font-family: var(--font-heading);
-    font-size: 1.375rem;
-    font-weight: 700;
-    color: var(--color-text);
-}
-
-.chat-gate-desc {
-    font-size: 0.9375rem;
-    color: var(--color-text-muted);
-    max-width: 440px;
-    line-height: 1.7;
-    margin: 0;
+    min-width: 0;
 }
 
 /* Chat panel */
@@ -622,16 +385,15 @@
 
 .chat-header-title {
     font-family: var(--font-heading);
-    font-size: 0.9rem;
+    font-size: 1rem;
     font-weight: 700;
     color: var(--color-text);
 }
 
 .chat-header-sub {
-    font-size: 0.75rem;
+    font-size: 0.875rem;
     color: var(--color-text-muted);
     margin-left: auto;
-    font-family: var(--font-mono);
 }
 
 /* Messages area */
@@ -649,7 +411,7 @@
     max-width: 80%;
     padding: 0.875rem 1.125rem;
     border-radius: 12px;
-    font-size: 0.9rem;
+    font-size: 1rem;
     line-height: 1.6;
     animation: bubble-in 0.25s ease;
 }
@@ -667,8 +429,8 @@
 }
 
 .chat-bubble--user {
-    background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
-    color: #fff;
+    background: var(--color-primary);
+    color: var(--color-on-primary);
     align-self: flex-end;
     border-bottom-right-radius: 4px;
 }
@@ -735,7 +497,7 @@
     border-radius: calc(var(--radius-card) - 4px);
     color: var(--color-text);
     font-family: var(--font-body);
-    font-size: 0.9rem;
+    font-size: 1rem;
     padding: 0.75rem 1rem;
     resize: none;
     min-height: 44px;
@@ -750,6 +512,7 @@
 }
 
 .chat-input::placeholder {
+    white-space: nowrap;
     color: var(--color-text-muted);
     opacity: 0.6;
 }
@@ -759,9 +522,9 @@
     width: 44px;
     height: 44px;
     border-radius: 50%;
-    background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+    background: var(--color-primary);
     border: none;
-    color: #fff;
+    color: var(--color-on-primary);
     font-size: 1.1rem;
     cursor: pointer;
     display: flex;
@@ -783,28 +546,38 @@
 /* ---------------------------------------------------------
    MOBILE RESPONSIVENESS
    --------------------------------------------------------- */
-@media (max-width: 1024px) {
-    .tools-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
 @media (max-width: 900px) {
-    .about-grid {
+    .section-header {
+        margin-bottom: 3rem;
+    }
+
+    .about-grid,
+    .hook-cards,
+    .syllabus-card,
+    #chat > .container {
         grid-template-columns: 1fr;
-        gap: 2.5rem;
+    }
+
+    #chat > .container {
+        gap: 0;
     }
 
     .about-quote-card {
         position: static;
     }
 
-    .hook-cards {
-        grid-template-columns: 1fr;
+    .hook-card--before {
+        border: 1px solid var(--color-border);
+        border-bottom: 0;
+        border-radius: var(--radius-card) var(--radius-card) 0 0;
     }
 
-    .syllabus-grid {
-        grid-template-columns: 1fr;
+    .hook-card--after {
+        border-radius: 0 0 var(--radius-card) var(--radius-card);
+    }
+
+    .syllabus-card {
+        padding: 2.25rem 0;
     }
 }
 
@@ -813,13 +586,7 @@
         grid-template-columns: 1fr;
     }
 
-    .timeline::before {
-        left: 12px;
-    }
-
-    .timeline-dot {
-        width: 24px;
-        height: 24px;
-        font-size: 0.75rem;
+    .chat-header-sub {
+        display: none;
     }
 }

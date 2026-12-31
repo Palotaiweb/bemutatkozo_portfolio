@@ -43,13 +43,12 @@
 /* Primary CTA */
 .btn--primary {
     background: var(--color-primary);
-    color: #fff;
+    color: var(--color-on-primary);
     border-color: var(--color-primary);
-    box-shadow: 0 0 20px var(--color-primary-glow);
 }
 
 .btn--primary:hover {
-    box-shadow: 0 0 35px var(--color-primary-glow);
+    box-shadow: 0 10px 30px -8px var(--color-primary-glow);
     transform: translateY(-2px);
     opacity: 1;
 }
@@ -61,22 +60,21 @@
 /* Ghost / Outline */
 .btn--ghost {
     background: transparent;
-    color: var(--color-primary);
-    border-color: var(--color-primary);
+    color: var(--color-text);
+    border-color: var(--color-border);
 }
 
 .btn--ghost:hover {
-    background: rgba(14, 165, 233, 0.1);
-    transform: translateY(-2px);
+    background: var(--color-surface);
+    border-color: var(--color-text-muted);
     opacity: 1;
 }
 
 /* Accent variant */
 .btn--accent {
     background: var(--color-accent);
-    color: #fff;
+    color: var(--color-on-primary);
     border-color: var(--color-accent);
-    box-shadow: 0 0 20px var(--color-accent-glow);
 }
 
 .btn--accent:hover {
